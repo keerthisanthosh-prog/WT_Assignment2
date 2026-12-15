@@ -5,20 +5,21 @@ document.addEventListener("DOMContentLoaded", function () {
     form.addEventListener("submit", function (event) {
         event.preventDefault();
 
-        let details = "<h2>Registration Successful!</h2><h3>Submitted Information</h3>";
+        result.innerHTML = "<h2>Registration Successful!</h2><h3>Submitted Information</h3>";
 
         form.querySelectorAll("input, select, textarea").forEach(function (field) {
-            const label = field.previousElementSibling.textContent;
-            const paragraph = document.createElement("p");
-            const bold = document.createElement("b");
+            const label = form.querySelector("label[for='" + field.id + "']");
+            const fieldLabel = field.previousElementSibling.textContent;
 
-            bold.textContent = label + ": ";
-            paragraph.appendChild(bold);
-            paragraph.appendChild(document.createTextNode(field.value));
-            result.appendChild(paragraph);
+            const p = document.createElement("p");
+            const b = document.createElement("b");
+
+            b.textContent = fieldLabel + ": ";
+            p.appendChild(b);
+            p.appendChild(document.createTextNode(field.value));
+            result.appendChild(p);
         });
 
-        result.innerHTML = details + result.innerHTML;
         form.style.display = "none";
     });
 });
